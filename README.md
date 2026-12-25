@@ -19,6 +19,14 @@ Requires Python 3 standard library only. Prints the verified run counts, medians
 | [`data/`](data/) | Anonymised CSVs: `agent-runs-anonymised.csv` (4,340 change-linked runs), `versions-by-week.csv` (5,940 factory runs), and `usage-by-week.csv` (factory columns only) |
 | [`scripts/reproduce.py`](scripts/reproduce.py) | Zero-dependency Python 3 script reproducing metrics from `data/*.csv` |
 
+## Web editions
+
+Readable editions of the three notes live at [mehulbhardwaj.me](https://mehulbhardwaj.me/#notes):
+- [In code review, our agents traced 38% of later findings to an earlier fix](https://mehulbhardwaj.me/notes/fixes-in-review.html)
+- [What our coding agents cost, model by model](https://mehulbhardwaj.me/notes/models-and-cost.html)
+- [Who decides when AI agents build software](https://mehulbhardwaj.me/notes/who-decides.html)
+- [RSS feed](https://mehulbhardwaj.me/rss.xml)
+
 ## Honest scope note
 
 - One team, one codebase, 14 October to 25 December 2026 (health checks excluded).
