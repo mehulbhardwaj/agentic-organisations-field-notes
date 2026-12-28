@@ -3,8 +3,8 @@
 ## Summary
 
 - Across 302 merged pull requests written and reviewed by our cloud factory, 64% of writing and reviewing time (438 of 686 hours) came after the first review.
-- Across 360 pull requests with round-by-round commit records, agents ran `git blame` and traced 38% of post-round-1 findings (695 of 1,824) to an earlier review fix, mostly narrow fixes.
-- Adding a pre-review checker agent did not move that share (39.5% vs 36.8%). Three simpler rules are what we run now.
+- Across 360 pull requests with round-by-round commit trailers from local/laptop agent review loops, agents ran `git blame` and traced 38% of post-round-1 findings (695 of 1,824) to an earlier review fix, mostly narrow fixes.
+- In those local review loops (the cloud factory itself runs no fix check), adding a pre-review checker agent did not move that share (39.5% vs 36.8%). Three simpler rules are what we run now.
 
 ## Background
 
@@ -42,7 +42,7 @@ In hard cases, new breakage reached a third of findings, nearly triple the 12% i
 
 ## What failed, and what we run now
 
-We split-tested a pre-review checker on the same 360 pull requests: 189 even-numbered assigned it (174 ran), 171 odd-numbered went without. It reported hundreds of catches, yet traced findings were 39.5% with it and 36.8% without (-6.3 to +11.8 points). Next time, we would compare raw counts rather than shares and balance arms.
+In our local/laptop coding-agent review loops (the cloud factory itself runs no fix check and writes no review-round commit trailers), we split-tested a pre-review checker on the same 360 pull requests: 189 even-numbered assigned it (174 ran), 171 odd-numbered went without. It reported hundreds of catches, yet traced findings were 39.5% with it and 36.8% without (-6.3 to +11.8 points). Next time, we would compare raw counts rather than shares and balance arms.
 
 Now we run three simpler rules:
 
@@ -55,6 +55,6 @@ Still unmeasured: the rules' effect on the 38%, review escapes, and whether cros
 ## Notes on the numbers
 
 - One team, one codebase. December pull requests cover 1 to 25 December 2026. Factory runs cover 14 October to 25 December 2026 (health checks excluded).
-- The 64% covers 302 merged pull requests written and reviewed by the factory. The 38% and split test cover 360 pull requests, all findings caught before merge.
+- The 64% covers 302 merged pull requests written and reviewed by the cloud factory (from cloud run records). The 38% and split test cover 360 pull requests recorded via `review-yield.ts` commit trailers in local/laptop agent review loops (the cloud factory runs no fix check), all findings caught before merge.
 - Percentages from the 23 December manual audit are rounded and sum to 99%.
 - `data/agent-runs-anonymised.csv` holds the 4,340 change-linked runs (a subset of the 5,940 total factory runs). Run `python3 scripts/reproduce.py` to verify the figures derivable from the published CSVs.
